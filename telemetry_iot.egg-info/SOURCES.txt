@@ -1,0 +1,11 @@
+README.md
+setup.py
+backend/__init__.py
+backend/main.py
+config/__init__.py
+config/settings.py
+telemetry_iot.egg-info/PKG-INFO
+telemetry_iot.egg-info/SOURCES.txt
+telemetry_iot.egg-info/dependency_links.txt
+telemetry_iot.egg-info/requires.txt
+telemetry_iot.egg-info/top_level.txt

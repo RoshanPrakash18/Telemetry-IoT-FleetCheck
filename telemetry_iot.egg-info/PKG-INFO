@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: telemetry-iot
+Version: 1.0.0
+Requires-Python: >=3.8
+Requires-Dist: fastapi
+Requires-Dist: uvicorn
+Requires-Dist: sqlalchemy
+Requires-Dist: pandas
+Requires-Dist: psycopg2-binary
+Requires-Dist: apscheduler
+Requires-Dist: prometheus_client
+Dynamic: requires-dist
+Dynamic: requires-python
