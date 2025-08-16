@@ -1,3 +1,15 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:8a283815111818aecd2ecdf48a740f41a6f884eaff2d31083233ee9539dbf7dd
-size 381
+-- Create database and user
+CREATE DATABASE fleet_db;
+
+-- Create user with password
+CREATE USER fleet_user WITH PASSWORD 'password';
+
+-- Grant privileges to the user
+GRANT ALL PRIVILEGES ON DATABASE fleet_db TO fleet_user;
+
+-- Connect to fleet_db
+\c fleet_db;
+
+-- Enable required extensions
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE EXTENSION IF NOT EXISTS "timescaledb";

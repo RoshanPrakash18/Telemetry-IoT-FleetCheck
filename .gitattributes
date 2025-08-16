@@ -1,17 +1,13 @@
-# Data directories
-data/processed filter=lfs diff=lfs merge=lfs -text
-data/raw filter=lfs diff=lfs merge=lfs -text
-data/models filter=lfs diff=lfs merge=lfs -text
+# Track all CSV and Parquet files with LFS
+**/*.csv filter=lfs diff=lfs merge=lfs -text
+**/*.parquet filter=lfs diff=lfs merge=lfs -text
 
-# Large binary files
-*.parquet filter=lfs diff=lfs merge=lfs -text
+# Track specific data files (for extra assurance)
+data/raw/nyc_tlc_data.csv filter=lfs diff=lfs merge=lfs -text
+data/raw/vehicle_telemetry.csv filter=lfs diff=lfs merge=lfs -text
+data/raw/vehicle_telemetry.parquet filter=lfs diff=lfs merge=lfs -text
+
+# Model files
 *.joblib filter=lfs diff=lfs merge=lfs -text
 *.pkl filter=lfs diff=lfs merge=lfs -text
 *.h5 filter=lfs diff=lfs merge=lfs -text
-
-# SQL files
-*.sql filter=lfs diff=lfs merge=lfs -text
-
-# Documentation
-data/README.md filter=lfs diff=lfs merge=lfs -text
-data/raw/*.csv filter=lfs diff=lfs merge=lfs -text
