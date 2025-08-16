@@ -8,3 +8,4 @@ data/raw/vehicle_telemetry.csv filter=lfs diff=lfs merge=lfs -text
 data/raw/vehicle_telemetry.parquet filter=lfs diff=lfs merge=lfs -text
 data/init.sql/create_fleet_db.sql filter=lfs diff=lfs merge=lfs -text
 data/init.sql/create_mlflow_db.sql filter=lfs diff=lfs merge=lfs -text
+data/raw/*.csv filter=lfs diff=lfs merge=lfs -text
