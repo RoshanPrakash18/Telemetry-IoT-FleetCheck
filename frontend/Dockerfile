@@ -1,5 +1,5 @@
-# Use Node.js as base image
-FROM node:18-alpine
+# Use Node.js as base image with platform specification
+FROM --platform=linux/arm64 node:18-alpine
 
 # Set working directory
 WORKDIR /app

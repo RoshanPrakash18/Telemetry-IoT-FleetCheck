@@ -1,5 +1,5 @@
-# Use official TensorFlow image as base
-FROM tensorflow/tensorflow:2.15.0
+# Use official TensorFlow image as base with platform specification
+FROM --platform=linux/arm64 tensorflow/tensorflow:2.15.0
 
 # Set working directory
 WORKDIR /app

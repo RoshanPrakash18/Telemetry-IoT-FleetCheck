@@ -2,8 +2,9 @@ README.md
 setup.py
 backend/__init__.py
 backend/main.py
+backend/config/__init__.py
+backend/config/settings.py
 config/__init__.py
-config/settings.py
 telemetry_iot.egg-info/PKG-INFO
 telemetry_iot.egg-info/SOURCES.txt
 telemetry_iot.egg-info/dependency_links.txt

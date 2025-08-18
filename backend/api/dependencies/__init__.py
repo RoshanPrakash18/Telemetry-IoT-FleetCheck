@@ -1,8 +1,8 @@
-"""Database dependency injection"""
+"""Dependency injection utilities"""
 
 from typing import Generator
 from sqlalchemy.orm import Session
-from database.connection import SessionLocal
+from backend.database.connection import SessionLocal
 
 def get_db() -> Generator[Session, None, None]:
     """Get database session"""
