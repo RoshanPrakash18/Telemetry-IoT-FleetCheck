@@ -34,7 +34,7 @@ def get_db():
 
 def create_tables():
     """Create all database tables"""
-    from .models import Vehicle, VehicleTelemetry, Prediction, Alert, MaintenanceRecord
+    from .models import Vehicle, VehicleTelemetry, MLModel, Alert, MaintenanceRecord
     Base.metadata.create_all(bind=engine)
 
 def drop_tables():

@@ -1,5 +1,4 @@
-from prometheus_client import Counter, Histogram
-from prometheus_client.openmetrics.exposition import generate_latest
+from prometheus_client import Counter, Histogram, generate_latest
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
@@ -26,7 +25,7 @@ class PrometheusMiddleware(BaseHTTPMiddleware):
         if path == "/metrics":
             # Return metrics when /metrics endpoint is called
             return Response(
-                generate_latest(),
+                generate_latest().decode('utf-8'),
                 media_type="text/plain"
             )
 

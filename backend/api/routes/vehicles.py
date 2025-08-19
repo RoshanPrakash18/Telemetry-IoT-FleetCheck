@@ -57,7 +57,7 @@ class VehicleUpdate(BaseModel):
     status: Optional[str] = None
     last_service_date: Optional[datetime] = None
 
-@router.get("/", response_model=List[VehicleResponse])
+@router.get("/")
 async def get_vehicles(
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=1000),
@@ -65,16 +65,17 @@ async def get_vehicles(
     vehicle_type: Optional[str] = None,
     db: Session = Depends(get_db)
 ):
-    """Get all vehicles with optional filtering"""
-    query = db.query(Vehicle)
-    
-    if status:
-        query = query.filter(Vehicle.status == status)
-    if vehicle_type:
-        query = query.filter(Vehicle.vehicle_type == vehicle_type)
-    
-    vehicles = query.offset(skip).limit(limit).all()
-    return vehicles
+    """Get all vehicles from database"""
+    vehicles = db.query(Vehicle).offset(skip).limit(limit).all()
+    return [{
+        "id": v.id,
+        "name": f"{v.make} {v.model}",
+        "make": v.make,
+        "model": v.model,
+        "license_plate": v.license_plate,
+        "status": v.status,
+        "year": v.year
+    } for v in vehicles]
 
 @router.get("/{vehicle_id}", response_model=VehicleResponse)
 async def get_vehicle(vehicle_id: str, db: Session = Depends(get_db)):
@@ -87,7 +88,11 @@ async def get_vehicle(vehicle_id: str, db: Session = Depends(get_db)):
 @router.post("/", response_model=VehicleResponse)
 async def create_vehicle(vehicle: VehicleCreate, db: Session = Depends(get_db)):
     """Create a new vehicle"""
-    db_vehicle = Vehicle(**vehicle.dict())
+    # Generate ID from license plate if not provided
+    vehicle_data = vehicle.dict()
+    vehicle_data['id'] = vehicle.license_plate
+    
+    db_vehicle = Vehicle(**vehicle_data)
     db.add(db_vehicle)
     db.commit()
     db.refresh(db_vehicle)

@@ -8,10 +8,10 @@ import logging
 from sqlalchemy.orm import Session
 from sqlalchemy import and_
 
-from backend.database.models import Vehicle, VehicleTelemetry, Prediction, Alert
+from backend.database.models import Vehicle, VehicleTelemetry, Alert
 from backend.ml.features import FeatureEngineer
 from backend.ml.model_registry import ModelRegistry
-from config.ml_config import MLConfig
+from backend.config.ml_config import MLConfig
 
 logger = logging.getLogger(__name__)
 

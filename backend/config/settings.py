@@ -23,8 +23,15 @@ ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
 DEBUG = os.getenv("DEBUG", "true").lower() == "true"
 
 # Database Configuration
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://fleet_user:password@localhost:5432/fleet_db")
-REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379")
+POSTGRES_HOST = os.getenv("POSTGRES_HOST", "localhost")
+POSTGRES_DB = os.getenv("POSTGRES_DB", "fleet_db")
+POSTGRES_USER = os.getenv("POSTGRES_USER", "fleet_user")
+POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "fleet_password")
+REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
+REDIS_PORT = os.getenv("REDIS_PORT", "6379")
+
+DATABASE_URL = os.getenv("DATABASE_URL", f"postgresql://{POSTGRES_USER}:{POSTGRES_PASSWORD}@{POSTGRES_HOST}:5432/{POSTGRES_DB}")
+REDIS_URL = os.getenv("REDIS_URL", f"redis://{REDIS_HOST}:{REDIS_PORT}")
 
 # AWS Configuration
 AWS_REGION = os.getenv("AWS_REGION", "us-east-1")

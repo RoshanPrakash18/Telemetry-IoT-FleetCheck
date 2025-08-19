@@ -16,7 +16,7 @@ warnings.filterwarnings('ignore')
 
 from backend.ml.advanced_features import AdvancedFeatureEngineer
 from backend.ml.model_registry import ModelRegistry
-from backend.database.models import VehicleTelemetry, FailureEvent, WeatherData
+from backend.database.models import VehicleTelemetry
 
 
 class EnhancedTrainingPipeline:

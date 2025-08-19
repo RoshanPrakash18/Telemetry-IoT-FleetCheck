@@ -20,22 +20,19 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager
 
-from .config.settings import API_HOST, API_PORT, DEBUG, API_PREFIX, ENVIRONMENT
-from .api.routes import health, vehicles, predictions, alerts, dashboard
-from .api.middleware.LoggingMiddleware import LoggingMiddleware
-from .api.middleware.RateLimitMiddleware import RateLimitMiddleware
-from .api.middleware.metrics import PrometheusMiddleware
-from .database.connection import engine, Base, get_db
-from .services.scheduler import start_scheduler, stop_scheduler
+from backend.config.settings import API_HOST, API_PORT, DEBUG, API_PREFIX, ENVIRONMENT
+from backend.api.routes import health, vehicles, predictions, alerts, dashboard, ml_training, data_ingestion
+from backend.api.middleware.LoggingMiddleware import LoggingMiddleware
+from backend.api.middleware.RateLimitMiddleware import RateLimitMiddleware
+from backend.api.middleware.metrics import PrometheusMiddleware
+from backend.database.connection import engine, Base, get_db
+from backend.services.scheduler import start_scheduler, stop_scheduler
+from backend.services.data_simulator import start_data_simulation, stop_data_simulation
 
 # Debugging: Print sys.path to verify PYTHONPATH setup
 print("sys.path:", sys.path)
 
-app = FastAPI(title="Fleet Predictive Maintenance API")
-
-@app.get("/")
-async def root():
-    return {"message": "Hello World"}
+# Remove duplicate app creation and root endpoint
 
 # Application metadata
 APP_TITLE = "Fleet Predictive Maintenance Platform"
@@ -65,11 +62,18 @@ async def lifespan(app: FastAPI):
     # Start background services
     start_scheduler()
     
+    # Start data simulation if enabled
+    if os.getenv("ENABLE_DATA_SIMULATION", "false").lower() == "true":
+        import asyncio
+        asyncio.create_task(start_data_simulation())
+        print("📊 Data simulation enabled")
+    
     yield
     
     # Shutdown
     print("🛑 Shutting down...")
     stop_scheduler()
+    stop_data_simulation()
 
 # Create FastAPI application
 app = FastAPI(
@@ -100,6 +104,8 @@ app.include_router(vehicles.router, prefix=f"{API_PREFIX}/vehicles", tags=["vehi
 app.include_router(predictions.router, prefix=f"{API_PREFIX}/predictions", tags=["predictions"])
 app.include_router(alerts.router, prefix=f"{API_PREFIX}/alerts", tags=["alerts"])
 app.include_router(dashboard.router, prefix=f"{API_PREFIX}/dashboard", tags=["dashboard"])
+app.include_router(ml_training.router, prefix=f"{API_PREFIX}/ml", tags=["ml-training"])
+app.include_router(data_ingestion.router, prefix=f"{API_PREFIX}/data", tags=["data-ingestion"])
 
 # Global exception handler
 @app.exception_handler(HTTPException)
@@ -123,7 +129,8 @@ async def root():
         "description": "Fleet Predictive Maintenance Platform API",
         "docs": f"{API_PREFIX}/docs",
         "health": f"{API_PREFIX}/health",
-        "status": "operational"
+        "status": "operational",
+        "data_simulation": os.getenv("ENABLE_DATA_SIMULATION", "false").lower() == "true"
     }
 
 # Health check endpoint
@@ -134,7 +141,8 @@ async def health_check():
         "status": "healthy",
         "timestamp": pd.Timestamp.now().isoformat(),
         "version": APP_VERSION,
-        "environment": ENVIRONMENT
+        "environment": ENVIRONMENT,
+        "data_simulation_enabled": os.getenv("ENABLE_DATA_SIMULATION", "false").lower() == "true"
     }
 
 if __name__ == "__main__":
